@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<!-- saved from url=(0030)http://127.0.0.1:5500/bmw.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMW Luxe — M Performance</title>
+  <link rel="icon" type="image/jpeg" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTS9fXAdh68AdUc38mo9gXP9R6nmLGy957fHA3QcNIhBA&amp;s">
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./bmw project complete_files/css2" rel="stylesheet">
+  
+  <script src="./bmw project complete_files/saved_resource"></script>
+
+  <style>
+    :root {
+      --bmw-blue: #0066b2;
+      --bmw-dark: #0a0a0a;
+      --bmw-silver: #c9c9c9;
+      --bmw-light: #f5f7fa;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bmw-dark);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    h1, h2, .serif { font-family: 'Cormorant Garamond', serif; }
+
+    /* ── CUSTOM SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #111; }
+    ::-webkit-scrollbar-thumb { background: var(--bmw-blue); border-radius: 2px; }
+
+    /* ── CURSOR ── */
+    .cursor {
+      width: 10px; height: 10px;
+      background: var(--bmw-blue);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid rgba(0,102,178,0.5);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform 0.35s cubic-bezier(.17,.67,.35,1.2), width 0.3s, height 0.3s, opacity 0.3s;
+      transform: translate(-50%, -50%);
+    }
+    body:hover .cursor { opacity: 1; }
+
+    /* ── NAVBAR ── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 2rem;
+      height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.5s ease, backdrop-filter 0.5s, box-shadow 0.4s;
+    }
+    #navbar.scrolled {
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .nav-link {
+      position: relative;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      transition: color 0.3s;
+      padding: 4px 0;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0; height: 1.5px;
+      bottom: -4px; left: 0;
+      background: var(--bmw-blue);
+      transition: width 0.35s cubic-bezier(.4,0,.2,1);
+    }
+    .nav-link:hover { color: white; }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+    .nav-link.active { color: white; }
+
+    /* ── MOBILE MENU ── */
+    #mobile-menu {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(10,10,10,0.97);
+      backdrop-filter: blur(20px);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2.5rem;
+      transform: translateX(100%);
+      transition: transform 0.5s cubic-bezier(.77,0,.175,1);
+    }
+    #mobile-menu.open { transform: translateX(0); }
+    .mobile-nav-link {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.6);
+      transition: color 0.3s, transform 0.3s;
+    }
+    .mobile-nav-link:hover { color: white; transform: translateX(8px); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex; align-items: center;
+      overflow: hidden;
+      padding-top: 72px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(120deg, #050505 0%, #0d1520 60%, #061828 100%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,102,178,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,102,178,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: grid-drift 25s linear infinite;
+    }
+    @keyframes grid-drift {
+      0% { background-position: 0 0; }
+      100% { background-position: 60px 60px; }
+    }
+    .hero-glow {
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(0,102,178,0.18) 0%, transparent 70%);
+      right: -150px; top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .hero-car-img {
+      position: absolute;
+      right: -40px; bottom: 0;
+      width: 65%;
+      max-width: 900px;
+      filter: drop-shadow(0 30px 80px rgba(0,102,178,0.3));
+      animation: car-float 5s ease-in-out infinite;
+    }
+    @keyframes car-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-14px); }
+    }
+    .hero-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.55em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--bmw-blue);
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+    .hero-title strong {
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    /* ── REVEAL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(.4,0,.2,1), transform 0.8s cubic-bezier(.4,0,.2,1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.88);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.34,1.56,.64,1);
+    }
+    .reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+    /* staggered delay helpers */
+    .d1 { transition-delay: 0.1s; }
+    .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.3s; }
+    .d4 { transition-delay: 0.4s; }
+    .d5 { transition-delay: 0.55s; }
+
+    /* ── STAT COUNTER ── */
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 300;
+      line-height: 1;
+      color: white;
+    }
+    .stat-unit {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--bmw-blue);
+    }
+    .stat-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: rgba(255,255,255,0.4);
+      margin-top: 6px;
+    }
+
+    /* ── SECTION DIVIDER ── */
+    .section-tag {
+      font-size: 0.6rem;
+      letter-spacing: 0.55em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--bmw-blue);
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+    .bmw-line {
+      width: 40px; height: 2px;
+      background: var(--bmw-blue);
+      transition: width 0.5s ease;
+    }
+
+    /* ── FEATURE CARDS ── */
+    .feature-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 4px;
+      padding: 2rem;
+      transition: transform 0.5s cubic-bezier(.2,1,.3,1), background 0.4s, border-color 0.4s, box-shadow 0.5s;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(0,102,178,0.08) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .feature-card:hover {
+      transform: translateY(-10px);
+      background: rgba(0,102,178,0.06);
+      border-color: rgba(0,102,178,0.3);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,102,178,0.15);
+    }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-icon {
+      width: 48px; height: 48px;
+      border-radius: 4px;
+      background: rgba(0,102,178,0.12);
+      border: 1px solid rgba(0,102,178,0.25);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem;
+      transition: background 0.4s, transform 0.4s;
+    }
+    .feature-card:hover .feature-icon {
+      background: rgba(0,102,178,0.25);
+      transform: scale(1.1);
+    }
+
+    /* ── MODEL CARDS ── */
+    .model-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .model-card img {
+      width: 100%; height: 280px;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(.2,1,.3,1), filter 0.6s;
+      filter: brightness(0.75);
+    }
+    .model-card:hover img {
+      transform: scale(1.07);
+      filter: brightness(0.9);
+    }
+    .model-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+      padding: 1.5rem;
+      display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .model-card-tag {
+      font-size: 0.55rem; letter-spacing: 0.4em;
+      text-transform: uppercase; font-weight: 700;
+      color: var(--bmw-blue);
+    }
+    .model-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; font-weight: 600; line-height: 1.1;
+    }
+    .model-card-spec {
+      font-size: 0.7rem; letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.5); text-transform: uppercase;
+    }
+    .model-card-cta {
+      margin-top: 0.8rem;
+      padding: 0.5rem 1.2rem;
+      background: var(--bmw-blue);
+      font-size: 0.6rem; letter-spacing: 0.2em;
+      text-transform: uppercase; font-weight: 700;
+      border: none; color: white; cursor: pointer;
+      transform: translateY(20px); opacity: 0;
+      transition: transform 0.4s ease, opacity 0.4s ease, background 0.3s;
+      align-self: flex-start;
+    }
+    .model-card:hover .model-card-cta {
+      transform: translateY(0); opacity: 1;
+    }
+    .model-card-cta:hover { background: white; color: black; }
+
+    /* ── GALLERY ── */
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(.2,1,.3,1), filter 0.5s;
+      filter: brightness(0.65) saturate(0.8);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.08);
+      filter: brightness(0.85) saturate(1);
+    }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 55%);
+      padding: 1.5rem;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: linear-gradient(135deg, #050d1a 0%, #071526 50%, #04090f 100%);
+      border-top: 1px solid rgba(0,102,178,0.15);
+      border-bottom: 1px solid rgba(0,102,178,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-band::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,102,178,0.12) 0%, transparent 70%);
+      left: -100px; top: -200px;
+      pointer-events: none;
+    }
+
+    /* ── CONTACT SECTION ── */
+    #contact { background: #050a10; }
+    .input-group { position: relative; }
+    .input-field {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 2px;
+      color: white;
+      padding: 0.85rem 1rem;
+      font-size: 0.85rem;
+      font-family: 'Outfit', sans-serif;
+      outline: none;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .input-field:focus {
+      border-color: var(--bmw-blue);
+      background: rgba(0,102,178,0.06);
+    }
+    .input-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: rgba(255,255,255,0.35);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      background: var(--bmw-blue);
+      color: white;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 0.85rem 2.2rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+      border-radius: 1px;
+    }
+    .btn-primary:hover {
+      background: white; color: black;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0,102,178,0.25);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.8);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 0.85rem 2.2rem;
+      cursor: pointer;
+      transition: border-color 0.3s, color 0.3s, background 0.3s;
+      border-radius: 1px;
+    }
+    .btn-outline:hover {
+      border-color: white;
+      color: white;
+      background: rgba(255,255,255,0.05);
+    }
+
+    /* ── PROGRESS BAR ── */
+    .progress-bar {
+      height: 2px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      border-radius: 1px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--bmw-blue);
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 1.5s cubic-bezier(.4,0,.2,1);
+    }
+    .progress-fill.active { transform: scaleX(1); }
+
+    /* ── CONFIGURATOR ── */
+    #configurator { background: #f5f7fa; color: #0a0a0a; }
+    .config-option {
+      padding: 0.75rem 1rem;
+      border: 1px solid #e0e0e0;
+      cursor: pointer;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: border-color 0.3s, background 0.3s, color 0.3s;
+      border-radius: 1px;
+    }
+    .config-option:hover { border-color: var(--bmw-blue); }
+    .config-option.selected {
+      border-color: var(--bmw-blue);
+      background: rgba(0,102,178,0.06);
+      color: var(--bmw-blue);
+    }
+    .color-swatch {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 2px solid transparent;
+    }
+    .color-swatch:hover { transform: scale(1.15); }
+    .color-swatch.selected {
+      border-color: var(--bmw-blue);
+      box-shadow: 0 0 0 3px rgba(0,102,178,0.25);
+    }
+
+    /* ── CHAT ── */
+    .ai-pulse {
+      animation: pulse-ring 2.2s cubic-bezier(.66,0,0,1) infinite;
+    }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(0,102,178,0.6); }
+      70% { box-shadow: 0 0 0 16px rgba(0,102,178,0); }
+      100% { box-shadow: 0 0 0 0 rgba(0,102,178,0); }
+    }
+    #chat-window {
+      position: absolute;
+      bottom: 80px; right: 0;
+      width: 360px;
+      background: rgba(10,10,10,0.96);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+      transform-origin: bottom right;
+      transform: scale(0.85) translateY(20px);
+      opacity: 0;
+      transition: transform 0.4s cubic-bezier(.34,1.56,.64,1), opacity 0.35s ease;
+      pointer-events: none;
+    }
+    #chat-window.open {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+    .chat-msg-bot {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.85);
+      padding: 10px 14px;
+      border-radius: 4px 12px 12px 12px;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      max-width: 85%;
+      animation: msgIn 0.35s cubic-bezier(.34,1.56,.64,1);
+    }
+    .chat-msg-user {
+      background: var(--bmw-blue);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 12px 4px 12px 12px;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      max-width: 85%;
+      margin-left: auto;
+      animation: msgIn 0.35s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .typing-dot {
+      width: 6px; height: 6px;
+      background: rgba(255,255,255,0.4);
+      border-radius: 50%;
+      animation: typing-bounce 1.2s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes typing-bounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+      30% { transform: translateY(-5px); opacity: 1; }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #040404;
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    /* ── LOADING SCREEN ── */
+    #loader {
+      position: fixed; inset: 0;
+      background: var(--bmw-dark);
+      z-index: 10000;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      transition: opacity 0.6s ease, visibility 0.6s;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+    .loader-line {
+      width: 200px; height: 1px;
+      background: rgba(255,255,255,0.08);
+      position: relative;
+      overflow: hidden;
+      margin-top: 2rem;
+    }
+    .loader-fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      background: var(--bmw-blue);
+      animation: loader-run 1.4s cubic-bezier(.4,0,.2,1) forwards;
+    }
+    @keyframes loader-run {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    /* ── HORIZONTAL SCROLL STRIP ── */
+    .scroll-strip {
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 1rem 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .scroll-strip-inner {
+      display: inline-block;
+      animation: scroll-marquee 20s linear infinite;
+    }
+    @keyframes scroll-marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .strip-item {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: rgba(255,255,255,0.25);
+      padding: 0 2.5rem;
+    }
+    .strip-dot {
+      width: 4px; height: 4px;
+      background: var(--bmw-blue);
+      border-radius: 50%;
+      margin-right: 2.5rem;
+    }
+
+    /* ── SECTION BACKGROUNDS ── */
+    #features { background: linear-gradient(180deg, #060c15 0%, #0a0a0a 100%); }
+    #models { background: #0a0a0a; }
+    #gallery { background: #050505; }
+    #specs-band { background: rgba(0,102,178,0.06); border: none; }
+
+    /* Tabs */
+    .tab-btn {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 0.6rem 1.5rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      cursor: pointer;
+      transition: all 0.3s;
+      background: transparent;
+      color: rgba(255,255,255,0.5);
+    }
+    .tab-btn.active {
+      border-color: var(--bmw-blue);
+      background: rgba(0,102,178,0.1);
+      color: white;
+    }
+    .tab-btn:hover:not(.active) {
+      border-color: rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.8);
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Page sections for SPA */
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.flex{display:flex}.hidden{display:none}.cursor-pointer{cursor:pointer}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.gap-1\.5{gap:0.375rem}.gap-10{gap:2.5rem}.gap-4{gap:1rem}.gap-8{gap:2rem}.p-1{padding:0.25rem}@media (min-width: 768px){.md\:flex{display:flex}.md\:hidden{display:none}}@media (min-width: 1024px){.lg\:block{display:block}}</style></head>
+<body>
+
+<!-- ── LOADER ── -->
+<div id="loader" class="hidden">
+  <img src="./bmw project complete_files/BMW.svg" style="width:56px;height:56px;filter:invert(1) brightness(0.9);" alt="BMW">
+  <div style="font-size:0.6rem;letter-spacing:0.55em;text-transform:uppercase;font-weight:700;color:var(--bmw-blue);margin-top:1.2rem;">M Performance</div>
+  <div class="loader-line"><div class="loader-fill"></div></div>
+</div>
+
+<!-- ── CUSTOM CURSOR ── -->
+<div class="cursor" id="cursor" style="left: 528px; top: 237px;"></div>
+<div class="cursor-ring" id="cursor-ring" style="left: 440.543px; top: 277.257px;"></div>
+
+<!-- ── NAVBAR ── -->
+<nav id="navbar">
+  <div class="flex items-center gap-4 cursor-pointer" onclick="scrollToSection(&#39;hero&#39;)">
+    <img src="./bmw project complete_files/BMW.svg" alt="BMW" style="width:40px;height:40px;filter:invert(1);transition:transform 0.6s ease;" id="nav-logo">
+    <span style="font-family:&#39;Cormorant Garamond&#39;,serif;font-size:1.4rem;font-weight:300;letter-spacing:0.35em;text-transform:uppercase;">Luxe</span>
+  </div>
+
+  <div class="hidden md:flex items-center gap-10">
+    <a class="nav-link active" onclick="scrollToSection(&#39;hero&#39;)" href="javascript:void(0)">Home</a>
+    <a class="nav-link" onclick="scrollToSection(&#39;features&#39;)" href="javascript:void(0)">Performance</a>
+    <a class="nav-link" onclick="scrollToSection(&#39;models&#39;)" href="javascript:void(0)">Models</a>
+    <a class="nav-link" onclick="scrollToSection(&#39;configurator&#39;)" href="javascript:void(0)">Configure</a>
+    <a class="nav-link" onclick="scrollToSection(&#39;contact&#39;)" href="javascript:void(0)">Contact</a>
+  </div>
+
+  <div class="flex items-center gap-4">
+    <button class="hidden lg:block btn-primary" style="padding:0.55rem 1.4rem;" onclick="scrollToSection(&#39;contact&#39;)">Book Test Drive</button>
+    <button class="md:hidden flex flex-col gap-1.5 p-1" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu">
+      <span class="menu-line" style="width:24px;height:1.5px;background:white;display:block;transition:all 0.3s;"></span>
+      <span class="menu-line" style="width:16px;height:1.5px;background:white;display:block;transition:all 0.3s;"></span>
+      <span class="menu-line" style="width:24px;height:1.5px;background:white;display:block;transition:all 0.3s;"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── MOBILE MENU ── -->
+<div id="mobile-menu">
+  <a class="mobile-nav-link" onclick="scrollToSection(&#39;hero&#39;);toggleMenu();" href="javascript:void(0)">Home</a>
+  <a class="mobile-nav-link" onclick="scrollToSection(&#39;features&#39;);toggleMenu();" href="javascript:void(0)">Performance</a>
+  <a class="mobile-nav-link" onclick="scrollToSection(&#39;models&#39;);toggleMenu();" href="javascript:void(0)">Models</a>
+  <a class="mobile-nav-link" onclick="scrollToSection(&#39;configurator&#39;);toggleMenu();" href="javascript:void(0)">Configure</a>
+  <a class="mobile-nav-link" onclick="scrollToSection(&#39;contact&#39;);toggleMenu();" href="javascript:void(0)">Contact</a>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+
+  <div style="position:relative;z-index:10;width:100%;max-width:1400px;margin:0 auto;padding:0 2rem;">
+    <div style="max-width:560px;">
+      <div class="hero-label reveal d1 visible" style="margin-bottom:1.2rem;">M Performance · 2025 Collection</div>
+      <h1 class="hero-title reveal d2 visible" style="margin-bottom:1.5rem;">
+        BMW M8<br><strong>Competition</strong><br>Gran Coupé
+      </h1>
+      <p class="reveal d3 visible" style="font-size:0.95rem;line-height:1.7;color:rgba(255,255,255,0.5);max-width:380px;margin-bottom:2.5rem;">
+        Engineering perfection meets raw power. 617 hp V8 TwinPower Turbo, 
+        0–60 in 3.0 seconds. The pinnacle of luxury sport performance.
+      </p>
+      <div class="flex flex-wrap gap-4 reveal d4">
+        <button class="btn-primary" onclick="scrollToSection(&#39;configurator&#39;)">Build Your Own</button>
+        <button class="btn-outline" onclick="scrollToSection(&#39;contact&#39;)">Test Drive</button>
+      </div>
+
+      <!-- QUICK SPECS -->
+      <div class="flex flex-wrap gap-8 reveal d5" style="margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.08);">
+        <div>
+          <span class="stat-num">617</span><span class="stat-unit">hp</span>
+          <div class="stat-label">Horsepower</div>
+        </div>
+        <div>
+          <span class="stat-num">3.0</span><span class="stat-unit">s</span>
+          <div class="stat-label">0–60 MPH</div>
+        </div>
+        <div>
+          <span class="stat-num">189</span><span class="stat-unit">mph</span>
+          <div class="stat-label">Top Speed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAR IMAGE -->
+  <img class="hero-car-img" src="./bmw project complete_files/photo-1580273916550-e323be2ae537" alt="BMW M8 Competition" id="hero-car" style="transform: perspective(1200px) rotateY(0.202397deg) translateY(0px);">
+
+  <!-- SCROLL CUE -->
+  <div style="position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:8px;">
+    <span style="font-size:0.55rem;letter-spacing:0.4em;text-transform:uppercase;color:rgba(255,255,255,0.3);">Scroll</span>
+    <div style="width:1px;height:40px;background:linear-gradient(to bottom, var(--bmw-blue), transparent);animation:scroll-pulse 1.8s ease-in-out infinite;"></div>
+  </div>
+  <style>
+    @keyframes scroll-pulse {
+      0%,100% { opacity:0.3; transform:scaleY(0.5); transform-origin:top; }
+      50% { opacity:1; transform:scaleY(1); }
+    }
+  </style>
+</section>
+
+<!-- ── MARQUEE STRIP ── -->
+<div class="scroll-strip">
+  <div class="scroll-strip-inner">
+    <span class="strip-item"><span class="strip-dot"></span>M TwinPower Turbo</span>
+    <span class="strip-item"><span class="strip-dot"></span>M xDrive AWD</span>
+    <span class="strip-item"><span class="strip-dot"></span>Carbon Ceramic Brakes</span>
+    <span class="strip-item"><span class="strip-dot"></span>Adaptive Suspension</span>
+    <span class="strip-item"><span class="strip-dot"></span>Merino Leather</span>
+    <span class="strip-item"><span class="strip-dot"></span>Head-Up Display</span>
+    <span class="strip-item"><span class="strip-dot"></span>Harman Kardon Sound</span>
+    <span class="strip-item"><span class="strip-dot"></span>M TwinPower Turbo</span>
+    <span class="strip-item"><span class="strip-dot"></span>M xDrive AWD</span>
+    <span class="strip-item"><span class="strip-dot"></span>Carbon Ceramic Brakes</span>
+    <span class="strip-item"><span class="strip-dot"></span>Adaptive Suspension</span>
+    <span class="strip-item"><span class="strip-dot"></span>Merino Leather</span>
+    <span class="strip-item"><span class="strip-dot"></span>Head-Up Display</span>
+    <span class="strip-item"><span class="strip-dot"></span>Harman Kardon Sound</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     FEATURES
+══════════════════════════════════════════════ -->
+<section id="features" style="padding:7rem 0;">
+  <div style="max-width:1300px;margin:0 auto;padding:0 2rem;">
+    <div style="text-align:center;margin-bottom:4rem;">
+      <div class="section-tag reveal">Innovation &amp; Engineering</div>
+      <h2 class="section-title reveal d1" style="font-size:clamp(2rem,5vw,3.5rem);margin-top:1rem;">The M-Series <em>Advantage</em></h2>
+      <div class="bmw-line reveal d2" style="margin:1.5rem auto 0;"></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;">
+
+      <div class="feature-card reveal d1">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--bmw-blue)" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+        </div>
+        <div class="section-tag" style="font-size:0.58rem;">Engine</div>
+        <h3 class="section-title" style="font-size:1.5rem;margin:0.5rem 0;">4.4L V8 TwinTurbo</h3>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.7;margin-top:0.8rem;">617 hp, 553 lb-ft of torque. M TwinPower Turbo technology with twin-scroll turbochargers for instantaneous throttle response.</p>
+        <div class="progress-bar" style="margin-top:1.5rem;">
+          <div class="progress-fill" data-width="0.95"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:0.4rem;">
+          <span style="font-size:0.6rem;color:rgba(255,255,255,0.3);letter-spacing:0.15em;">POWER OUTPUT</span>
+          <span style="font-size:0.6rem;color:var(--bmw-blue);font-weight:700;">617 HP</span>
+        </div>
+      </div>
+
+      <div class="feature-card reveal d2">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--bmw-blue)" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"></path></svg>
+        </div>
+        <div class="section-tag" style="font-size:0.58rem;">Chassis</div>
+        <h3 class="section-title" style="font-size:1.5rem;margin:0.5rem 0;">M xDrive AWD</h3>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.7;margin-top:0.8rem;">Intelligent all-wheel drive that seamlessly distributes torque for perfect traction in any condition, with rear-wheel mode available.</p>
+        <div class="progress-bar" style="margin-top:1.5rem;">
+          <div class="progress-fill" data-width="0.88"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:0.4rem;">
+          <span style="font-size:0.6rem;color:rgba(255,255,255,0.3);letter-spacing:0.15em;">TRACTION</span>
+          <span style="font-size:0.6rem;color:var(--bmw-blue);font-weight:700;">M xDrive</span>
+        </div>
+      </div>
+
+      <div class="feature-card reveal d3">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--bmw-blue)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </div>
+        <div class="section-tag" style="font-size:0.58rem;">Braking</div>
+        <h3 class="section-title" style="font-size:1.5rem;margin:0.5rem 0;">Carbon Ceramics</h3>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.7;margin-top:0.8rem;">M Compound brakes with 6-piston front calipers deliver race-proven stopping power, 50% lighter than steel discs.</p>
+        <div class="progress-bar" style="margin-top:1.5rem;">
+          <div class="progress-fill" data-width="0.92"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:0.4rem;">
+          <span style="font-size:0.6rem;color:rgba(255,255,255,0.3);letter-spacing:0.15em;">BRAKING PERFORMANCE</span>
+          <span style="font-size:0.6rem;color:var(--bmw-blue);font-weight:700;">Carbon</span>
+        </div>
+      </div>
+
+      <div class="feature-card reveal d1">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--bmw-blue)" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path><line x1="12" y1="12" x2="12" y2="16"></line><line x1="10" y1="14" x2="14" y2="14"></line></svg>
+        </div>
+        <div class="section-tag" style="font-size:0.58rem;">Interior</div>
+        <h3 class="section-title" style="font-size:1.5rem;margin:0.5rem 0;">Merino Leather</h3>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.7;margin-top:0.8rem;">Full Merino leather upholstery with a 12.3" curved Interaction Bar, Harman Kardon Logic 7 surround sound, and ambient lighting.</p>
+        <div class="progress-bar" style="margin-top:1.5rem;">
+          <div class="progress-fill" data-width="0.98"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:0.4rem;">
+          <span style="font-size:0.6rem;color:rgba(255,255,255,0.3);letter-spacing:0.15em;">LUXURY RATING</span>
+          <span style="font-size:0.6rem;color:var(--bmw-blue);font-weight:700;">Elite</span>
+        </div>
+      </div>
+
+      <div class="feature-card reveal d2">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--bmw-blue)" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        </div>
+        <div class="section-tag" style="font-size:0.58rem;">Technology</div>
+        <h3 class="section-title" style="font-size:1.5rem;margin:0.5rem 0;">BMW OS 8.5</h3>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.7;margin-top:0.8rem;">Latest iDrive system with natural language voice control, wireless Apple CarPlay &amp; Android Auto, and OTA software updates.</p>
+        <div class="progress-bar" style="margin-top:1.5rem;">
+          <div class="progress-fill" data-width="0.90"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:0.4rem;">
+          <span style="font-size:0.6rem;color:rgba(255,255,255,0.3);letter-spacing:0.15em;">TECH INDEX</span>
+          <span style="font-size:0.6rem;color:var(--bmw-blue);font-weight:700;">iDrive 8.5</span>
+        </div>
+      </div>
+
+      <div class="feature-card reveal d3">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--bmw-blue)" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>
+        </div>
+        <div class="section-tag" style="font-size:0.58rem;">Aerodynamics</div>
+        <h3 class="section-title" style="font-size:1.5rem;margin:0.5rem 0;">Carbon Fiber Body</h3>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.7;margin-top:0.8rem;">Active aerodynamic flaps, carbon fibre roof panel, and M Sport exhaust system with adaptive flap control for peak performance.</p>
+        <div class="progress-bar" style="margin-top:1.5rem;">
+          <div class="progress-fill" data-width="0.87"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:0.4rem;">
+          <span style="font-size:0.6rem;color:rgba(255,255,255,0.3);letter-spacing:0.15em;">DOWNFORCE</span>
+          <span style="font-size:0.6rem;color:var(--bmw-blue);font-weight:700;">+340 N</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     STATS BAND
+══════════════════════════════════════════════ -->
+<div style="background:linear-gradient(90deg,rgba(0,102,178,0.08),rgba(0,102,178,0.04));border-top:1px solid rgba(0,102,178,0.15);border-bottom:1px solid rgba(0,102,178,0.15);padding:3.5rem 2rem;">
+  <div style="max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:2rem;text-align:center;">
+    <div class="reveal d1">
+      <div class="stat-num" data-count="617">617</div><span class="stat-unit"> hp</span>
+      <div class="stat-label">Max Horsepower</div>
+    </div>
+    <div class="reveal d2">
+      <div class="stat-num">3.0</div><span class="stat-unit">s</span>
+      <div class="stat-label">0–60 MPH</div>
+    </div>
+    <div class="reveal d3">
+      <div class="stat-num">189</div><span class="stat-unit">mph</span>
+      <div class="stat-label">Top Speed</div>
+    </div>
+    <div class="reveal d4">
+      <div style="font-family:&#39;Cormorant Garamond&#39;,serif;font-size:3.5rem;font-weight:300;line-height:1;">$134K</div>
+      <div class="stat-label">Starting MSRP</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     MODELS
+══════════════════════════════════════════════ -->
+<section id="models" style="padding:7rem 0;">
+  <div style="max-width:1300px;margin:0 auto;padding:0 2rem;">
+    <div style="text-align:center;margin-bottom:4rem;">
+      <div class="section-tag reveal">M-Series Lineup</div>
+      <h2 class="section-title reveal d1" style="font-size:clamp(2rem,5vw,3.5rem);margin-top:1rem;">Choose Your <em>Legend</em></h2>
+      <div class="bmw-line reveal d2" style="margin:1.5rem auto 0;"></div>
+    </div>
+
+    <!-- TAB SWITCHER -->
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;margin-bottom:3rem;" class="reveal">
+      <button class="tab-btn active" onclick="switchTab(&#39;performance&#39;)">M Performance</button>
+      <button class="tab-btn" onclick="switchTab(&#39;electric&#39;)">M Electric</button>
+      <button class="tab-btn" onclick="switchTab(&#39;gran&#39;)">Gran Coupé</button>
+    </div>
+
+    <div id="tab-performance" class="tab-pane active">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;">
+        <div class="model-card reveal d1">
+          <img src="./bmw project complete_files/photo-1580273916550-e323be2ae537(1)" alt="BMW M8">
+          <div class="model-card-overlay">
+            <div class="model-card-tag">2025 · Flagship</div>
+            <div class="model-card-title">BMW M8 Competition</div>
+            <div class="model-card-spec">617 hp · 3.0s 0-60 · from $134,100</div>
+            <button class="model-card-cta">Configure →</button>
+          </div>
+        </div>
+        <div class="model-card reveal d2">
+          <img src="./bmw project complete_files/photo-1555215695-3004980ad54e" alt="BMW M5">
+          <div class="model-card-overlay">
+            <div class="model-card-tag">2025 · Sport Sedan</div>
+            <div class="model-card-title">BMW M5 Competition</div>
+            <div class="model-card-spec">617 hp · 3.3s 0-60 · from $114,100</div>
+            <button class="model-card-cta">Configure →</button>
+          </div>
+        </div>
+        <div class="model-card reveal d3">
+          <img src="./bmw project complete_files/photo-1544636331-e26879cd4d9b" alt="BMW M3">
+          <div class="model-card-overlay">
+            <div class="model-card-tag">2025 · Icon</div>
+            <div class="model-card-title">BMW M3 Competition</div>
+            <div class="model-card-spec">503 hp · 3.5s 0-60 · from $77,900</div>
+            <button class="model-card-cta">Configure →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-electric" class="tab-pane">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;">
+        <div class="model-card reveal">
+          <img src="./bmw project complete_files/photo-1617469767053-d3b523a0b982" alt="BMW iM">
+          <div class="model-card-overlay">
+            <div class="model-card-tag">2025 · Electric</div>
+            <div class="model-card-title">BMW i4 M50</div>
+            <div class="model-card-spec">536 hp · 3.7s 0-60 · from $71,900</div>
+            <button class="model-card-cta">Configure →</button>
+          </div>
+        </div>
+        <div class="model-card reveal d2">
+          <img src="./bmw project complete_files/photo-1603584173870-7f23fdae1b7a" alt="BMW iX">
+          <div class="model-card-overlay">
+            <div class="model-card-tag">2025 · Electric SUV</div>
+            <div class="model-card-title">BMW iX M60</div>
+            <div class="model-card-spec">610 hp · 3.8s 0-60 · from $109,900</div>
+            <button class="model-card-cta">Configure →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-gran" class="tab-pane">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;">
+        <div class="model-card reveal">
+          <img src="./bmw project complete_files/photo-1618843479313-40f8afb4b4d8" alt="M8 Gran">
+          <div class="model-card-overlay">
+            <div class="model-card-tag">2025 · 4-Door</div>
+            <div class="model-card-title">M8 Gran Coupé</div>
+            <div class="model-card-spec">617 hp · 3.0s 0-60 · from $138,450</div>
+            <button class="model-card-cta">Configure →</button>
+          </div>
+        </div>
+        <div class="model-card reveal d2">
+          <img src="./bmw project complete_files/photo-1549399542-7e3f8b79c341" alt="M5 CS">
+          <div class="model-card-overlay">
+            <div class="model-card-tag">2025 · Club Sport</div>
+            <div class="model-card-title">BMW M5 CS</div>
+            <div class="model-card-spec">627 hp · 3.1s 0-60 · from $142,000</div>
+            <button class="model-card-cta">Configure →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     GALLERY
+══════════════════════════════════════════════ -->
+<section id="gallery" style="padding:4rem 0;">
+  <div style="max-width:1300px;margin:0 auto;padding:0 2rem;">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <div class="section-tag reveal">Design Language</div>
+      <h2 class="section-title reveal d1" style="font-size:clamp(2rem,5vw,3rem);margin-top:0.8rem;">Crafted in <em>Every Detail</em></h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:250px 250px;gap:1rem;">
+      <div class="gallery-item reveal d1" style="grid-column:1/2;grid-row:1/2;">
+        <img src="./bmw project complete_files/photo-1580273916550-e323be2ae537(2)" alt="BMW Exterior">
+        <div class="gallery-overlay">
+          <div class="section-tag" style="font-size:0.55rem;">Exterior</div>
+          <div style="font-family:&#39;Cormorant Garamond&#39;,serif;font-size:1.2rem;font-weight:600;">Twin Kidney Grille</div>
+        </div>
+      </div>
+      <div class="gallery-item reveal d2" style="grid-column:2/4;grid-row:1/2;">
+        <img src="./bmw project complete_files/photo-1555215695-3004980ad54e(1)" alt="BMW Wide">
+        <div class="gallery-overlay">
+          <div class="section-tag" style="font-size:0.55rem;">Profile</div>
+          <div style="font-family:&#39;Cormorant Garamond&#39;,serif;font-size:1.2rem;font-weight:600;">Sculpted Silhouette</div>
+        </div>
+      </div>
+      <div class="gallery-item reveal d3" style="grid-column:1/3;grid-row:2/3;">
+        <img src="./bmw project complete_files/photo-1549399542-7e3f8b79c341(1)" alt="BMW Interior">
+        <div class="gallery-overlay">
+          <div class="section-tag" style="font-size:0.55rem;">Interior</div>
+          <div style="font-family:&#39;Cormorant Garamond&#39;,serif;font-size:1.2rem;font-weight:600;">Merino Leather Cockpit</div>
+        </div>
+      </div>
+      <div class="gallery-item reveal d4" style="grid-column:3/4;grid-row:2/3;">
+        <img src="./bmw project complete_files/photo-1618843479313-40f8afb4b4d8(1)" alt="BMW Wheel">
+        <div class="gallery-overlay">
+          <div class="section-tag" style="font-size:0.55rem;">Performance</div>
+          <div style="font-family:&#39;Cormorant Garamond&#39;,serif;font-size:1.2rem;font-weight:600;">20" M Alloys</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     CTA BAND
+══════════════════════════════════════════════ -->
+<div class="cta-band" style="padding:6rem 2rem;text-align:center;">
+  <div style="max-width:700px;margin:0 auto;">
+    <div class="section-tag reveal">Experience the Ultimate</div>
+    <h2 class="section-title reveal d1" style="font-size:clamp(2.5rem,7vw,5rem);margin:1rem 0;line-height:1.05;">
+      Precision in Every<br><em>Millisecond</em>
+    </h2>
+    <div class="flex flex-wrap gap-4 justify-center reveal d2" style="margin-top:2.5rem;">
+      <button class="btn-primary" style="padding:1rem 3rem;" onclick="scrollToSection(&#39;contact&#39;)">Book a Test Drive</button>
+      <button class="btn-outline" style="padding:1rem 3rem;" onclick="scrollToSection(&#39;configurator&#39;)">Configure Yours</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     CONFIGURATOR
+══════════════════════════════════════════════ -->
+<section id="configurator" style="background:#f5f7fa;color:#0a0a0a;padding:7rem 0;">
+  <div style="max-width:1300px;margin:0 auto;padding:0 2rem;">
+    <div style="text-align:center;margin-bottom:4rem;">
+      <div style="font-size:0.6rem;letter-spacing:0.55em;text-transform:uppercase;font-weight:700;color:var(--bmw-blue);" class="reveal">Personalise</div>
+      <h2 class="section-title reveal d1" style="font-size:clamp(2rem,5vw,3.5rem);margin-top:1rem;">Build <em>Your BMW</em></h2>
+      <div style="width:40px;height:2px;background:var(--bmw-blue);margin:1.5rem auto 0;" class="reveal d2"></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;" class="responsive-grid">
+
+      <!-- VISUAL PREVIEW -->
+      <div class="reveal-left">
+        <div style="position:relative;background:#e8edf3;border-radius:8px;padding:2rem;overflow:hidden;">
+          <div style="position:absolute;inset:0;background:radial-gradient(circle at 70% 50%, rgba(0,102,178,0.1) 0%, transparent 60%);pointer-events:none;"></div>
+          <img id="config-car-img" src="./bmw project complete_files/photo-1580273916550-e323be2ae537(3)" alt="BMW Configuration" style="width:100%;border-radius:4px;transition:opacity 0.5s,transform 0.5s;filter:drop-shadow(0 20px 50px rgba(0,0,0,0.25));">
+          <div id="config-badge" style="position:absolute;top:1.5rem;right:1.5rem;background:var(--bmw-blue);color:white;padding:0.4rem 1rem;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;border-radius:2px;">M8 Competition</div>
+        </div>
+        <!-- PRICE -->
+        <div style="margin-top:1.5rem;padding:1.5rem;background:white;border-radius:4px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+          <div>
+            <div style="font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;font-weight:700;color:#999;">Estimated MSRP</div>
+            <div id="config-price" style="font-family:&#39;Cormorant Garamond&#39;,serif;font-size:2.5rem;font-weight:300;margin-top:0.2rem;">$134,100</div>
+          </div>
+          <button class="btn-primary" style="padding:0.85rem 2rem;">Reserve Now</button>
+        </div>
+      </div>
+
+      <!-- OPTIONS -->
+      <div class="reveal-right">
+
+        <!-- Model -->
+        <div style="margin-bottom:2rem;">
+          <div style="font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;font-weight:700;color:#999;margin-bottom:0.8rem;">Select Model</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;" id="model-options">
+            <div class="config-option selected" onclick="selectConfig(this,&#39;model&#39;,&#39;M8 Competition&#39;,134100,&#39;https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&amp;fit=crop&amp;q=80&amp;w=900&#39;,&#39;M8 Competition&#39;)">M8 Competition</div>
+            <div class="config-option" onclick="selectConfig(this,&#39;model&#39;,&#39;M8 Coupé&#39;,129900,&#39;https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&amp;fit=crop&amp;q=80&amp;w=900&#39;,&#39;M8 Coupé&#39;)">M8 Coupé</div>
+            <div class="config-option" onclick="selectConfig(this,&#39;model&#39;,&#39;M8 Convertible&#39;,142600,&#39;https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&amp;fit=crop&amp;q=80&amp;w=900&#39;,&#39;M8 Convertible&#39;)">M8 Convertible</div>
+            <div class="config-option" onclick="selectConfig(this,&#39;model&#39;,&#39;M8 Gran Coupé&#39;,138450,&#39;https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&amp;fit=crop&amp;q=80&amp;w=900&#39;,&#39;M8 Gran Coupé&#39;)">M8 Gran Coupé</div>
+          </div>
+        </div>
+
+        <!-- Exterior Color -->
+        <div style="margin-bottom:2rem;">
+          <div style="font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;font-weight:700;color:#999;margin-bottom:0.8rem;">Exterior Colour</div>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;" id="color-options">
+            <div class="color-swatch selected" onclick="selectColor(this,&#39;Carbon Black&#39;)" style="background:#111;" title="Carbon Black"></div>
+            <div class="color-swatch" onclick="selectColor(this,&#39;Frozen Blue&#39;)" style="background:#4a90d9;" title="Frozen Blue"></div>
+            <div class="color-swatch" onclick="selectColor(this,&#39;Alpine White&#39;)" style="background:#f5f5f5;border:1px solid #ddd;" title="Alpine White"></div>
+            <div class="color-swatch" onclick="selectColor(this,&#39;Frozen Red&#39;)" style="background:#aa2233;" title="Frozen Red"></div>
+            <div class="color-swatch" onclick="selectColor(this,&#39;Dravit Grey&#39;)" style="background:#4a4a52;" title="Dravit Grey"></div>
+            <div class="color-swatch" onclick="selectColor(this,&#39;Aventurine Gold&#39;)" style="background:#b8963c;" title="Aventurine Gold"></div>
+          </div>
+          <div id="color-name" style="font-size:0.7rem;margin-top:0.6rem;font-weight:600;color:#444;">Carbon Black Metallic</div>
+        </div>
+
+        <!-- Package -->
+        <div style="margin-bottom:2rem;">
+          <div style="font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;font-weight:700;color:#999;margin-bottom:0.8rem;">Package</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+            <div class="config-option selected" onclick="selectGroup(this,&#39;package&#39;)">Base</div>
+            <div class="config-option" onclick="selectGroup(this,&#39;package&#39;)">M Driver's Package <span style="color:var(--bmw-blue);font-size:0.6rem;">+$2,500</span></div>
+            <div class="config-option" onclick="selectGroup(this,&#39;package&#39;)">Executive Package <span style="color:var(--bmw-blue);font-size:0.6rem;">+$4,200</span></div>
+            <div class="config-option" onclick="selectGroup(this,&#39;package&#39;)">Carbon Package <span style="color:var(--bmw-blue);font-size:0.6rem;">+$6,900</span></div>
+          </div>
+        </div>
+
+        <!-- Wheels -->
+        <div>
+          <div style="font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;font-weight:700;color:#999;margin-bottom:0.8rem;">Wheels</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+            <div class="config-option selected" onclick="selectGroup(this,&#39;wheels&#39;)">20" M Double-Spoke</div>
+            <div class="config-option" onclick="selectGroup(this,&#39;wheels&#39;)">20" M Y-Spoke <span style="color:var(--bmw-blue);font-size:0.6rem;">+$1,200</span></div>
+            <div class="config-option" onclick="selectGroup(this,&#39;wheels&#39;)">21" M Forged <span style="color:var(--bmw-blue);font-size:0.6rem;">+$3,400</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+@media (max-width: 768px) {
+  .responsive-grid { grid-template-columns: 1fr !important; }
+}
+</style>
+
+<!-- ══════════════════════════════════════════════
+     CONTACT
+══════════════════════════════════════════════ -->
+<section id="contact" style="padding:7rem 0;background:#050a10;">
+  <div style="max-width:1200px;margin:0 auto;padding:0 2rem;">
+    <div style="text-align:center;margin-bottom:4rem;">
+      <div class="section-tag reveal">Connect with Us</div>
+      <h2 class="section-title reveal d1" style="font-size:clamp(2rem,5vw,3.5rem);margin-top:1rem;">Find Your <em>Dealer</em></h2>
+      <div class="bmw-line reveal d2" style="margin:1.5rem auto 0;"></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;" class="responsive-grid">
+
+      <!-- FORM -->
+      <div class="reveal-left">
+        <h3 style="font-family:&#39;Cormorant Garamond&#39;,serif;font-size:1.8rem;font-weight:300;margin-bottom:1.5rem;">Inquiry <strong>Form</strong></h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+          <div>
+            <label class="input-label">First Name</label>
+            <input class="input-field" type="text" placeholder="Your first name">
+          </div>
+          <div>
+            <label class="input-label">Last Name</label>
+            <input class="input-field" type="text" placeholder="Your last name">
+          </div>
+        </div>
+        <div style="margin-bottom:1rem;">
+          <label class="input-label">Email Address</label>
+          <input class="input-field" type="email" placeholder="you@example.com">
+        </div>
+        <div style="margin-bottom:1rem;">
+          <label class="input-label">Phone Number</label>
+          <input class="input-field" type="tel" placeholder="+1 (555) 000-0000">
+        </div>
+        <div style="margin-bottom:1rem;">
+          <label class="input-label">Interested In</label>
+          <select class="input-field" style="cursor:pointer;">
+            <option>BMW M8 Competition</option>
+            <option>BMW M8 Gran Coupé</option>
+            <option>BMW M5 Competition</option>
+            <option>BMW M3 Competition</option>
+            <option>BMW i4 M50</option>
+          </select>
+        </div>
+        <div style="margin-bottom:1.5rem;">
+          <label class="input-label">Message</label>
+          <textarea class="input-field" rows="4" placeholder="Tell us how we can assist..." style="resize:vertical;"></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="submitForm(this)">Send Inquiry</button>
+      </div>
+
+      <!-- MAP + INFO -->
+      <div class="reveal-right">
+        <div style="height:320px;border-radius:4px;overflow:hidden;margin-bottom:1.5rem;border:1px solid rgba(255,255,255,0.06);">
+          <iframe width="100%" height="100%" title="BMW World Munich" src="./bmw project complete_files/maps.html" style="border:none;filter:grayscale(1) invert(0.9) contrast(1.2);" loading="lazy">
+          </iframe>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div style="padding:1.5rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:4px;">
+            <div class="section-tag" style="font-size:0.55rem;margin-bottom:0.5rem;">Main Showroom</div>
+            <p style="font-size:0.8rem;color:rgba(255,255,255,0.6);line-height:1.6;">Am Olympiapark 1,<br>80809 München, Germany</p>
+          </div>
+          <div style="padding:1.5rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:4px;">
+            <div class="section-tag" style="font-size:0.55rem;margin-bottom:0.5rem;">Concierge Line</div>
+            <p style="font-size:0.8rem;color:rgba(255,255,255,0.6);line-height:1.6;">concierge@bmw-luxe.com<br>+49 89 3820 0</p>
+          </div>
+          <div style="padding:1.5rem;background:rgba(0,102,178,0.08);border:1px solid rgba(0,102,178,0.2);border-radius:4px;grid-column:1/-1;">
+            <div class="section-tag" style="font-size:0.55rem;margin-bottom:0.5rem;">Private Appointments</div>
+            <p style="font-size:0.8rem;color:rgba(255,255,255,0.6);">Monday – Saturday · 9AM to 7PM · Virtual consultations available</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer style="padding:4rem 2rem 2rem;">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;" class="footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.2rem;">
+          <img src="./bmw project complete_files/BMW.svg" alt="BMW" style="width:36px;filter:invert(1);opacity:0.8;">
+          <span style="font-family:&#39;Cormorant Garamond&#39;,serif;font-size:1.3rem;letter-spacing:0.3em;text-transform:uppercase;">Luxe</span>
+        </div>
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.35);line-height:1.7;max-width:240px;">The ultimate driving machine. Crafting the future of luxury performance since 1916.</p>
+      </div>
+      <div>
+        <div style="font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,0.3);margin-bottom:1rem;">Models</div>
+        <div style="display:flex;flex-direction:column;gap:0.6rem;">
+          <a href="javascript:void(0)" style="font-size:0.8rem;color:rgba(255,255,255,0.5);transition:color 0.3s;" onmouseover="this.style.color=&#39;white&#39;" onmouseout="this.style.color=&#39;rgba(255,255,255,0.5)&#39;">BMW M8</a>
+          <a href="javascript:void(0)" style="font-size:0.8rem;color:rgba(255,255,255,0.5);transition:color 0.3s;" onmouseover="this.style.color=&#39;white&#39;" onmouseout="this.style.color=&#39;rgba(255,255,255,0.5)&#39;">BMW M5</a>
+          <a href="javascript:void(0)" style="font-size:0.8rem;color:rgba(255,255,255,0.5);transition:color 0.3s;" onmouseover="this.style.color=&#39;white&#39;" onmouseout="this.style.color=&#39;rgba(255,255,255,0.5)&#39;">BMW M3</a>
+          <a href="javascript:void(0)" style="font-size:0.8rem;color:rgba(255,255,255,0.5);transition:color 0.3s;" onmouseover="this.style.color=&#39;white&#39;" onmouseout="this.style.color=&#39;rgba(255,255,255,0.5)&#39;">BMW iX M60</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,0.3);margin-bottom:1rem;">Explore</div>
+        <div style="display:flex;flex-direction:column;gap:0.6rem;">
+          <a href="javascript:void(0)" style="font-size:0.8rem;color:rgba(255,255,255,0.5);transition:color 0.3s;" onmouseover="this.style.color=&#39;white&#39;" onmouseout="this.style.color=&#39;rgba(255,255,255,0.5)&#39;">Performance</a>
+          <a href="javascript:void(0)" style="font-size:0.8rem;color:rgba(255,255,255,0.5);transition:color 0.3s;" onmouseover="this.style.color=&#39;white&#39;" onmouseout="this.style.color=&#39;rgba(255,255,255,0.5)&#39;">Technology</a>
+          <a href="javascript:void(0)" style="font-size:0.8rem;color:rgba(255,255,255,0.5);transition:color 0.3s;" onmouseover="this.style.color=&#39;white&#39;" onmouseout="this.style.color=&#39;rgba(255,255,255,0.5)&#39;">Ownership</a>
+          <a href="javascript:void(0)" style="font-size:0.8rem;color:rgba(255,255,255,0.5);transition:color 0.3s;" onmouseover="this.style.color=&#39;white&#39;" onmouseout="this.style.color=&#39;rgba(255,255,255,0.5)&#39;">Motorsport</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,0.3);margin-bottom:1rem;">Connect</div>
+        <div style="display:flex;flex-direction:column;gap:0.6rem;">
+          <a href="javascript:void(0)" style="font-size:0.8rem;color:rgba(255,255,255,0.5);transition:color 0.3s;" onmouseover="this.style.color=&#39;white&#39;" onmouseout="this.style.color=&#39;rgba(255,255,255,0.5)&#39;">Instagram</a>
+          <a href="javascript:void(0)" style="font-size:0.8rem;color:rgba(255,255,255,0.5);transition:color 0.3s;" onmouseover="this.style.color=&#39;white&#39;" onmouseout="this.style.color=&#39;rgba(255,255,255,0.5)&#39;">Facebook</a>
+          <a href="javascript:void(0)" style="font-size:0.8rem;color:rgba(255,255,255,0.5);transition:color 0.3s;" onmouseover="this.style.color=&#39;white&#39;" onmouseout="this.style.color=&#39;rgba(255,255,255,0.5)&#39;">YouTube</a>
+          <a href="javascript:void(0)" style="font-size:0.8rem;color:rgba(255,255,255,0.5);transition:color 0.3s;" onmouseover="this.style.color=&#39;white&#39;" onmouseout="this.style.color=&#39;rgba(255,255,255,0.5)&#39;">Twitter/X</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.06);padding-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+      <p style="font-size:0.7rem;color:rgba(255,255,255,0.25);">© 2025 BMW Luxe. All rights reserved.</p>
+      <div style="display:flex;gap:2rem;">
+    <!-- Privacy Policy -->
+    <a href="http://127.0.0.1:5500/legal.html#privacy" target="_blank" style="font-size:0.65rem;color:rgba(255,255,255,0.25);transition:color 0.3s;text-transform:uppercase;letter-spacing:1px;" onmouseover="this.style.color=&#39;rgba(255,255,255,0.6)&#39;" onmouseout="this.style.color=&#39;rgba(255,255,255,0.25)&#39;">Privacy Policy</a>
+
+    <!-- Terms of Use -->
+    <a href="http://127.0.0.1:5500/legal.html#terms" target="_blank" style="font-size:0.65rem;color:rgba(255,255,255,0.25);transition:color 0.3s;text-transform:uppercase;letter-spacing:1px;" onmouseover="this.style.color=&#39;rgba(255,255,255,0.6)&#39;" onmouseout="this.style.color=&#39;rgba(255,255,255,0.25)&#39;">Terms of Use</a>
+
+    <!-- Cookie Settings -->
+    <a href="http://127.0.0.1:5500/legal.html#cookies" target="_blank" style="font-size:0.65rem;color:rgba(255,255,255,0.25);transition:color 0.3s;text-transform:uppercase;letter-spacing:1px;" onmouseover="this.style.color=&#39;rgba(255,255,255,0.6)&#39;" onmouseout="this.style.color=&#39;rgba(255,255,255,0.25)&#39;">Cookie Settings</a>
+</div>
+    </div>
+  </div>
+
+</footer>
+
+<style>
+@media (max-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr 1fr !important; }
+}
+@media (max-width: 480px) {
+  .footer-grid { grid-template-columns: 1fr !important; }
+}
+</style>
+
+<!-- ══════════════════════════════════════════════
+     AI CHAT WIDGET (Claude-powered)
+══════════════════════════════════════════════ -->
+<div style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:5000;display:flex;flex-direction:column;align-items:flex-end;">
+
+  <!-- CHAT WINDOW -->
+  <div id="chat-window">
+    <!-- Header -->
+    <div style="background:#0a0a0a;padding:1rem 1.2rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.06);">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <div style="width:34px;height:34px;background:var(--bmw-blue);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <img src="./bmw project complete_files/BMW.svg" style="width:20px;height:20px;filter:invert(1);" alt="BMW">
+        </div>
+        <div>
+          <div style="font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;font-weight:700;color:var(--bmw-blue);">BMW Intelligent</div>
+          <div style="font-size:0.72rem;color:rgba(255,255,255,0.5);">Personal Assistant · AI Powered</div>
+        </div>
+      </div>
+      <button onclick="toggleChat()" style="background:none;border:none;color:rgba(255,255,255,0.4);cursor:pointer;font-size:1.3rem;line-height:1;transition:color 0.2s;" onmouseover="this.style.color=&#39;white&#39;" onmouseout="this.style.color=&#39;rgba(255,255,255,0.4)&#39;">×</button>
+    </div>
+
+    <!-- Messages -->
+    <div id="chat-messages" style="flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:0.75rem;height:320px;scrollbar-width:thin;scrollbar-color:rgba(0,102,178,0.3) transparent;">
+      <div class="chat-msg-bot">Welcome to BMW Luxe. I am your Intelligent Assistant. How can I help you explore the M-Series today?</div>
+    </div>
+
+    <!-- Typing indicator (hidden by default) -->
+    <div id="typing-indicator" style="padding:0 1rem 0.5rem;display:none;">
+      <div style="display:flex;align-items:center;gap:4px;padding:8px 14px;background:rgba(255,255,255,0.06);border-radius:4px 12px 12px 12px;width:fit-content;">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div style="padding:1rem;border-top:1px solid rgba(255,255,255,0.06);display:flex;gap:0.5rem;align-items:center;">
+      <input id="chat-input" type="text" placeholder="Ask about M-Performance..." style="flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:4px;color:white;padding:0.65rem 0.9rem;font-size:0.8rem;outline:none;font-family:&#39;Outfit&#39;,sans-serif;transition:border-color 0.3s;" onfocus="this.style.borderColor=&#39;var(--bmw-blue)&#39;" onblur="this.style.borderColor=&#39;rgba(255,255,255,0.08)&#39;" onkeypress="if(event.key===&#39;Enter&#39;)sendChat()">
+      <button onclick="sendChat()" style="width:36px;height:36px;background:var(--bmw-blue);border:none;border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.3s;" onmouseover="this.style.background=&#39;#0080d9&#39;" onmouseout="this.style.background=&#39;var(--bmw-blue)&#39;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- TOGGLE BUTTON -->
+  <button onclick="toggleChat()" id="chat-toggle-btn" class="ai-pulse" style="width:60px;height:60px;background:#0a0a0a;border:1px solid rgba(0,102,178,0.3);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 0.3s,box-shadow 0.3s;margin-top:1rem;" onmouseover="this.style.transform=&#39;scale(1.08)&#39;" onmouseout="this.style.transform=&#39;scale(1)&#39;">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--bmw-blue)" stroke-width="1.8">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+  </button>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════════ -->
+<script>
+  // ── LOADER ──
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+      // Trigger initial reveal
+      triggerReveal();
+    }, 1500);
+  });
+
+  // ── CUSTOM CURSOR ──
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a,button,.model-card,.feature-card,.config-option,.color-swatch').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(2.5)';
+      cursor.style.opacity = '0.5';
+      ring.style.width = '60px';
+      ring.style.height = '60px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      cursor.style.opacity = '1';
+      ring.style.width = '36px';
+      ring.style.height = '36px';
+    });
+  });
+
+  // ── NAVBAR ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+    updateActiveNav();
+  });
+
+  function updateActiveNav() {
+    const sections = ['hero','features','models','configurator','contact'];
+    const navLinks = document.querySelectorAll('.nav-link');
+    let current = 'hero';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 120) current = id;
+    });
+    navLinks.forEach(link => {
+      const onclick = link.getAttribute('onclick') || '';
+      link.classList.toggle('active', onclick.includes(current));
+    });
+  }
+
+  // Logo rotate on scroll
+  window.addEventListener('scroll', () => {
+    const logo = document.getElementById('nav-logo');
+    const rot = (window.scrollY * 0.05) % 360;
+    logo.style.transform = `rotate(${rot}deg)`;
+  });
+
+  // ── SCROLL TO SECTION ──
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ── MOBILE MENU ──
+  let menuOpen = false;
+  function toggleMenu() {
+    menuOpen = !menuOpen;
+    document.getElementById('mobile-menu').classList.toggle('open', menuOpen);
+    const lines = document.querySelectorAll('.menu-line');
+    if (menuOpen) {
+      lines[0].style.transform = 'rotate(45deg) translateY(8px)';
+      lines[1].style.opacity = '0';
+      lines[2].style.transform = 'rotate(-45deg) translateY(-8px)';
+    } else {
+      lines.forEach(l => { l.style.transform = ''; l.style.opacity = '1'; });
+    }
+  }
+
+  // ── INTERSECTION OBSERVER (REVEAL) ──
+  function triggerReveal() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Trigger progress bars
+          entry.target.querySelectorAll('.progress-fill').forEach(bar => {
+            const w = bar.getAttribute('data-width') || 1;
+            bar.style.transform = `scaleX(${w})`;
+          });
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Also observe progress bars separately
+    const pbObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.progress-fill').forEach(bar => {
+            const w = bar.getAttribute('data-width') || 1;
+            setTimeout(() => bar.style.transform = `scaleX(${w})`, 300);
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.feature-card').forEach(el => pbObs.observe(el));
+  }
+
+  document.addEventListener('DOMContentLoaded', triggerReveal);
+
+  // ── TABS ──
+  function switchTab(id) {
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+      const ids = ['performance','electric','gran'];
+      btn.classList.toggle('active', ids[i] === id);
+    });
+    document.querySelectorAll('.tab-pane').forEach(pane => {
+      pane.classList.remove('active');
+    });
+    const pane = document.getElementById('tab-' + id);
+    if (pane) {
+      pane.classList.add('active');
+      // re-trigger reveals
+      pane.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => {
+        el.classList.remove('visible');
+        setTimeout(() => el.classList.add('visible'), 50);
+      });
+    }
+  }
+
+  // ── CONFIGURATOR ──
+  let configState = { model: 'M8 Competition', basePrice: 134100, extras: 0 };
+
+  function updatePrice() {
+    const total = configState.basePrice + configState.extras;
+    const el = document.getElementById('config-price');
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(-8px)';
+    setTimeout(() => {
+      el.textContent = '$' + total.toLocaleString('en-US');
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    }, 200);
+    el.style.transition = 'opacity 0.3s, transform 0.3s';
+  }
+
+  function selectConfig(el, group, name, price, img, badge) {
+    el.closest('#model-options').querySelectorAll('.config-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    configState.basePrice = price;
+    configState.model = name;
+    // Update image
+    const imgEl = document.getElementById('config-car-img');
+    imgEl.style.opacity = '0';
+    imgEl.style.transform = 'scale(0.96)';
+    setTimeout(() => {
+      imgEl.src = img;
+      imgEl.style.opacity = '1';
+      imgEl.style.transform = 'scale(1)';
+    }, 350);
+    imgEl.style.transition = 'opacity 0.35s, transform 0.35s';
+    document.getElementById('config-badge').textContent = badge;
+    updatePrice();
+  }
+
+  function selectColor(el, name) {
+    document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('color-name').textContent = name + ' Metallic';
+  }
+
+  function selectGroup(el, group) {
+    const container = el.parentElement;
+    container.querySelectorAll('.config-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    // Basic price delta parsing
+    const match = el.textContent.match(/\+\$([0-9,]+)/);
+    if (group === 'package') {
+      configState.extras = match ? parseInt(match[1].replace(',','')) : 0;
+      updatePrice();
+    }
+  }
+
+  // ── FORM SUBMIT ──
+  function submitForm(btn) {
+    const orig = btn.textContent;
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+    setTimeout(() => {
+      btn.textContent = '✓ Inquiry Sent!';
+      btn.style.background = '#22c55e';
+      btn.style.opacity = '1';
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.disabled = false;
+        btn.style.background = '';
+      }, 3000);
+    }, 1400);
+  }
+
+  // ── CHAT ──
+  let chatIsOpen = false;
+  function toggleChat() {
+    chatIsOpen = !chatIsOpen;
+    document.getElementById('chat-window').classList.toggle('open', chatIsOpen);
+  }
+
+  const chatKnowledge = {
+    'price': 'The BMW M8 Competition starts at $134,100. The Gran Coupé variant begins at $138,450. Would you like help building yours?',
+    'horsepower': 'The M8 Competition produces 617 hp from its 4.4L V8 TwinPower Turbo engine, with 553 lb-ft of torque.',
+    'speed': 'The M8 Competition sprints from 0–60 mph in just 3.0 seconds, with a top speed of 189 mph.',
+    'color': 'Available exterior colours include Carbon Black Metallic, Frozen Blue, Alpine White, Frozen Red, Dravit Grey, and Aventurine Gold.',
+    'engine': 'The M8 features a 4.4-litre V8 TwinPower Turbo engine with twin-scroll turbochargers and high-precision injection.',
+    'drivetrain': 'M xDrive intelligent all-wheel drive is standard, with the ability to switch to rear-wheel drive mode.',
+    'test drive': 'I can arrange a private test drive experience for you. Please scroll to our Contact section or I can note your interest right here.',
+    'book': 'To book a test drive, please use our Contact form below. A concierge will reach you within 24 hours.',
+    'interior': 'The interior features full Merino leather, a 12.3" curved Interaction Bar display, Harman Kardon Logic 7 surround sound, and configurable ambient lighting.',
+    'wheels': 'The M8 comes standard with 20" M Double-Spoke alloys. You can upgrade to 20" M Y-Spoke or 21" M Forged wheels.',
+    'hello': "Hello! Welcome to BMW Luxe. I'm your intelligent assistant. How can I help you explore the M-Series today?",
+    'hi': "Hello! Welcome to BMW Luxe. I'm your intelligent assistant. How can I help you explore the M-Series today?",
+    'configure': 'You can personalise your BMW in our Build section above — choose your model, colour, package, and wheels.',
+  };
+
+  function getBotResponse(msg) {
+    const lower = msg.toLowerCase();
+    for (const [key, reply] of Object.entries(chatKnowledge)) {
+      if (lower.includes(key)) return reply;
+    }
+    return "I'm here to help with all things BMW M-Series. Ask me about performance specs, pricing, configuration options, or booking a test drive.";
+  }
+
+  function sendChat() {
+    const input = document.getElementById('chat-input');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    const messages = document.getElementById('chat-messages');
+    // Add user message
+    const userDiv = document.createElement('div');
+    userDiv.className = 'chat-msg-user';
+    userDiv.textContent = msg;
+    messages.appendChild(userDiv);
+    input.value = '';
+    messages.scrollTop = messages.scrollHeight;
+
+    // Show typing
+    const typing = document.getElementById('typing-indicator');
+    typing.style.display = 'block';
+
+    setTimeout(() => {
+      typing.style.display = 'none';
+      const botDiv = document.createElement('div');
+      botDiv.className = 'chat-msg-bot';
+      botDiv.textContent = getBotResponse(msg);
+      messages.appendChild(botDiv);
+      messages.scrollTop = messages.scrollHeight;
+    }, 900 + Math.random() * 500);
+  }
+
+  // ── PARALLAX HERO CAR ──
+  window.addEventListener('scroll', () => {
+    const car = document.getElementById('hero-car');
+    if (car) {
+      const y = window.scrollY;
+      car.style.transform = `translateY(${y * 0.25}px)`;
+    }
+  });
+
+  // ── HERO CAR MOUSE TILT ──
+  document.getElementById('hero') && document.getElementById('hero').addEventListener('mousemove', (e) => {
+    const car = document.getElementById('hero-car');
+    if (!car) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const cx = rect.width / 2;
+    const x = (e.clientX - rect.left - cx) / cx;
+    car.style.transform = `perspective(1200px) rotateY(${x * -4}deg) translateY(${window.scrollY * 0.25}px)`;
+  });
+</script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
